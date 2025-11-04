@@ -1,0 +1,7 @@
+{
+  "name": "carros-crud",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
