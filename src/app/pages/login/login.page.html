@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="login-container">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Acesso à Garagem</ion-card-title>
+        <ion-card-subtitle>Entre para gerenciar seus carros.</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="credentials" (ngSubmit)="login()">
+          <ion-item>
+            <ion-input label="Email" type="email" label-placement="floating" formControlName="email"></ion-input>
+          </ion-item>
+          
+          <ion-item>
+            <ion-input label="Senha" type="password" label-placement="floating" formControlName="password"></ion-input>
+          </ion-item>
+          
+          <ion-note color="danger" *ngIf="errorMessage">{{ errorMessage }}</ion-note>
+
+          <ion-button expand="block" type="submit" [disabled]="!credentials.valid || isLoading" class="ion-margin-top">
+            <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+            <span *ngIf="!isLoading">Entrar</span>
+          </ion-button>
+        </form>
+
+        <p class="ion-text-center ion-margin-top">
+          Não tem conta? 
+          <a [routerLink]="['/register']">Registre-se aqui</a>
+        </p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Meus Carros (CRUD)</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToAddCar()" color="primary">
+        <ion-icon name="add-circle-outline"></ion-icon>
+        Adicionar
+      </ion-button>
+      <ion-button (click)="logout()" color="danger">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- O pipe 'async' desinscreve automaticamente do Observable -->
+  <ion-list *ngIf="(cars$ | async) as cars; else loadingOrEmpty">
+    
+    <ion-list-header *ngIf="cars.length > 0">
+      <ion-label>Total: {{ cars.length }} carros</ion-label>
+    </ion-list-header>
+
+    <!-- Loop sobre a lista de carros -->
+    <ion-item-sliding *ngFor="let car of cars">
+      
+      <ion-item (click)="goToEditCar(car.id!)" detail>
+        <ion-label>
+          <h2>{{ car.brand }} {{ car.model }}</h2>
+          <p>Ano: {{ car.year }} | Cor: {{ car.color }}</p>
+          <h3>R$ {{ car.price | number:'1.2-2':'pt' }}</h3>
+        </ion-label>
+      </ion-item>
+
+      <!-- Opções de deslizar -->
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="deleteCar(car)">
+          <ion-icon slot="icon-only" name="trash"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    
+    </ion-item-sliding>
+  </ion-list>
+
+  <!-- Template para carregar ou lista vazia -->
+  <ng-template #loadingOrEmpty>
+    <div class="ion-text-center ion-padding-top">
+      <div *ngIf="!(cars$ | async)">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Carregando carros...</p>
+      </div>
+      <div *ngIf="(cars$ | async)?.length === 0">
+        <ion-card class="ion-padding">
+          <ion-card-title>Lista Vazia</ion-card-title>
+          <ion-card-content>
+            Você ainda não adicionou nenhum carro. Use o botão "Adicionar" para começar!
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+  </ng-template>
+
+</ion-content>

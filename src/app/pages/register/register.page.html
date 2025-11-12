@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <!-- Botão para voltar para a página de Login -->
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Registro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="register-container">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Crie sua Conta</ion-card-title>
+        <ion-card-subtitle>Use seu email e uma senha segura.</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="credentials" (ngSubmit)="register()">
+          <!-- Campo Email -->
+          <ion-item>
+            <ion-input label="Email" type="email" label-placement="floating" formControlName="email"></ion-input>
+          </ion-item>
+          <ion-note color="danger" *ngIf="email?.invalid && email?.touched">
+            Email é obrigatório e deve ser válido.
+          </ion-note>
+
+          <!-- Campo Senha -->
+          <ion-item class="ion-margin-top">
+            <ion-input label="Senha" type="password" label-placement="floating" formControlName="password"></ion-input>
+          </ion-item>
+          <ion-note color="danger" *ngIf="password?.invalid && password?.touched">
+            A senha deve ter no mínimo 6 caracteres.
+          </ion-note>
+
+          <!-- Campo Confirmação de Senha -->
+          <ion-item class="ion-margin-top">
+            <ion-input label="Confirmar Senha" type="password" label-placement="floating" formControlName="confirmPassword"></ion-input>
+          </ion-item>
+          <ion-note color="danger" *ngIf="confirmPassword?.touched && credentials.errors?.['passwordsMatch']">
+            As senhas não coincidem.
+          </ion-note>
+          
+          <!-- Mensagem de Erro (se houver) -->
+          <ion-note color="danger" *ngIf="errorMessage">{{ errorMessage }}</ion-note>
+
+          <!-- Botão de Registro -->
+          <ion-button expand="block" type="submit" [disabled]="!credentials.valid || isLoading" class="ion-margin-top">
+            <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+            <span *ngIf="!isLoading">Registrar</span>
+          </ion-button>
+        </form>
+
+        <!-- Link para Login -->
+        <p class="ion-text-center ion-margin-top">
+          Já tem conta? 
+          <a [routerLink]="['/login']">Entre aqui</a>
+        </p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
